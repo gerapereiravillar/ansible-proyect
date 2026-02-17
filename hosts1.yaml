@@ -1,0 +1,21 @@
+all:
+   host:
+    lab-test-host01:
+   children:
+     servidoresWeb:
+      hosts:
+        lab-web-ubun1:
+        ansible_user: pepe
+     servidoresBD:
+      hosts:
+        lab-mysql-alma01:
+     AD:
+      hosts:
+         lab-win-srv01:
+     produccion:    
+         children: 
+          servidoresWeb:
+          servidoresBD:
+         #vars:
+          # ansible_user: pepe
+

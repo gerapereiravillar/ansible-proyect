@@ -1,0 +1,18 @@
+---
+- name : Variables Globales en Play
+  vars:
+    variable_global_simple: "Hola, soy una variable global"
+    variable_global_array: ["Elemento 1", "Elemento 2", "Elemento 3"]
+    variable_global_dict: {"clave1":"valor1", "clave2":"valor2", "clave3":"valor3"}
+  hosts: all
+  tasks:
+
+    - name: Mostrar valor de la variable global simple
+      debug:    
+        msg : "El valor de la variable global simple es {{ variable_global_simple }}"
+    - name: Mostrar valor de la variable global array
+      debug:    
+        msg : "El valor de la variable global array es {{ variable_global_array }}"
+    - name: Mostrar valor de la variable global dict
+      debug:    
+        msg : "El valor de la variable global dict es {{ variable_global_dict }}"

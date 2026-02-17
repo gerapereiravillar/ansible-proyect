@@ -1,0 +1,12 @@
+[servidoresWeb]
+lab-web-ubun1
+
+[servidoresBD]
+lab-mysql-alma01
+
+[AD]
+lab-win-srv01
+
+[produccion:children]
+servidoresWeb
+servidoresBD

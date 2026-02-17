@@ -1,0 +1,22 @@
+---
+- name : Probando variables
+  hosts: produccion
+  become: yes 
+  vars: 
+    simple_variable: "Ansible es increíble"
+  tasks:
+
+    - name: copiar mensaje bienvenida
+        
+      copy:
+       content: "Bienvenido a Ansible, {{ simple_variable }}!"
+       dest: /etc/motd
+
+
+    - name : reiniciar httpd
+      become: yes  
+      service :
+          name: sshd
+          state: restarted
+
+    
